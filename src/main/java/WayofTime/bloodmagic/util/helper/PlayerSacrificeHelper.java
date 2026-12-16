@@ -16,7 +16,14 @@ import net.minecraftforge.common.MinecraftForge;
 public class PlayerSacrificeHelper {
     public static float scalingOfSacrifice = 1f;
     public static int soulFrayDuration = 400;
+    /** Never set, so it must not be used for checks. Kept so that addons reading it still load. */
+    @Deprecated
     public static Potion soulFrayId;
+
+    /** Soul Fray stops a player from sacrificing their own blood. */
+    public static boolean hasSoulFray(EntityPlayer player) {
+        return player.isPotionActive(RegistrarBloodMagic.SOUL_FRAY);
+    }
 
     public static double getPlayerIncense(EntityPlayer player) {
         return IncenseHelper.getCurrentIncense(player);
@@ -52,7 +59,7 @@ public class PlayerSacrificeHelper {
      * @return Whether or not the health sacrificing succeeded
      */
     public static boolean sacrificePlayerHealth(EntityPlayer player) {
-        if (player.isPotionActive(soulFrayId)) {
+        if (hasSoulFray(player)) {
             return false;
         }
 

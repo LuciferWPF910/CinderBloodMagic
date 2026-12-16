@@ -17,6 +17,8 @@ public class ConfigHandler {
     public static ConfigBlacklist blacklist = new ConfigBlacklist();
     @Config.Comment({"Value modifiers for various features"})
     public static ConfigValues values = new ConfigValues();
+    @Config.Comment({"The timed cut of the Sacrificial Dagger"})
+    public static ConfigSacrifice sacrifice = new ConfigSacrifice();
     @Config.Comment({"Settings that only pertain to the client"})
     public static ConfigClient client = new ConfigClient();
     @Config.Comment({"Compatibility settings"})
@@ -67,7 +69,38 @@ public class ConfigHandler {
         public boolean wellOfSufferingDrops = true;
     }
 
+    public static class ConfigSacrifice {
+        @Config.Comment({"Use the timed cut. If disabled, the Sacrificial Dagger cuts once per click, as it did originally."})
+        public boolean timedCut = true;
+        @Config.Comment({"Health one cut takes (2 = one heart)."})
+        @Config.RangeInt(min = 1, max = 100)
+        public int cutHealth = 8;
+        @Config.Comment({"Milliseconds the line takes. One cut can be made per line."})
+        @Config.RangeInt(min = 500, max = 5000)
+        public int lineMs = 1100;
+        @Config.Comment({"Width of the gold mark, as a share of the line."})
+        @Config.RangeDouble(min = 0.01, max = 0.3)
+        public double goldWidth = 0.06;
+        @Config.Comment({"Width of the whole mark (the gold part included), as a share of the line."})
+        @Config.RangeDouble(min = 0.01, max = 0.3)
+        public double goodWidth = 0.16;
+        @Config.Comment({"LP multiplier of a cut made by holding the button, with no timing."})
+        @Config.RangeDouble(min = 0, max = 100)
+        public double heldMultiplier = 1;
+        @Config.Comment({"LP multiplier of a cut that misses the mark."})
+        @Config.RangeDouble(min = 0, max = 100)
+        public double missMultiplier = 0.5;
+        @Config.Comment({"LP multiplier of a cut on the mark."})
+        @Config.RangeDouble(min = 0, max = 100)
+        public double goodMultiplier = 1.25;
+        @Config.Comment({"LP multiplier of a cut on the gold part of the mark."})
+        @Config.RangeDouble(min = 0, max = 100)
+        public double goldMultiplier = 2;
+    }
+
     public static class ConfigClient {
+        @Config.Comment({"Show the glow, extra particles and extra sound of the Sacrificial Dagger's timed cut.", "The line itself always shows."})
+        public boolean sacrificeLineEffects = true;
         @Config.Comment({"Always render the beams between routing nodes.", "If disabled, the beams will only render while the Node Router is held."})
         public boolean alwaysRenderRoutingLines = false;
         @Config.Comment({"Completely hide spectral blocks from view.", "If disabled, a transparent block will be displayed."})

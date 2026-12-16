@@ -3,19 +3,36 @@ package WayofTime.bloodmagic.potion;
 import WayofTime.bloodmagic.BloodMagic;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class PotionBloodMagic extends Potion {
     public static ResourceLocation texture = new ResourceLocation(BloodMagic.MODID, "textures/misc/potions.png");
+
+    private boolean incurable;
 
     public PotionBloodMagic(String name, boolean badEffect, int potionColor, int iconIndexX, int iconIndexY) {
         super(badEffect, potionColor);
         this.setPotionName(name);
         this.setIconIndex(iconIndexX, iconIndexY);
+    }
+
+    /** Milk, and any other cure, leaves this effect alone. */
+    public PotionBloodMagic setIncurable() {
+        this.incurable = true;
+        return this;
+    }
+
+    @Override
+    public List<ItemStack> getCurativeItems() {
+        return incurable ? new ArrayList<>() : super.getCurativeItems();
     }
 
     @Override

@@ -21,6 +21,8 @@ public class BloodMagicPacketHandler {
         INSTANCE.registerMessage(KeyProcessor.class, KeyProcessor.class, 5, Side.SERVER);
         INSTANCE.registerMessage(DemonAuraPacketProcessor.class, DemonAuraPacketProcessor.class, 6, Side.CLIENT);
         INSTANCE.registerMessage(ItemRouterAmountPacketProcessor.class, ItemRouterAmountPacketProcessor.class, 7, Side.SERVER);
+        INSTANCE.registerMessage(SacrificePressPacketProcessor.class, SacrificePressPacketProcessor.class, 8, Side.SERVER);
+        INSTANCE.registerMessage(SacrificeLinePacketProcessor.class, SacrificeLinePacketProcessor.class, 9, Side.CLIENT);
     }
 
     public static void sendToAllAround(IMessage message, TileEntity te, int range) {

@@ -376,6 +376,10 @@ fluid.lifeEssence=Life Essence
 
 # HUD
 hud.bloodmagic.inactive=Inactive
+hud.bloodmagic.sacrifice.lp=+%s LP
+hud.bloodmagic.sacrifice.full=Altar is full
+hud.bloodmagic.sacrifice.none=No altar nearby
+hud.bloodmagic.sacrifice.deadly=The next cut will kill you
 
 # Tooltips
 tooltip.bloodmagic.extraInfo=&9-Hold shift for more info-
@@ -438,6 +442,7 @@ tooltip.bloodmagic.bound.shovel.desc=&oScrubs floors clean of dirt
 
 tooltip.bloodmagic.sacrificialDagger.desc=Just a prick of the finger will suffice...
 tooltip.bloodmagic.sacrificialDagger.creative=Right click an altar while sneaking to fill it
+tooltip.bloodmagic.sacrificialDagger.timed=Right click again as the line crosses the mark for more blood. Hold for a plain, steady cut.
 tooltip.bloodmagic.slate.desc=Infused stone inside of a Blood Altar
 tooltip.bloodmagic.inscriber.desc=The writing is on the wall...
 
@@ -796,6 +801,8 @@ chat.bloodmagic.altar.comp.beacon=a beacon
 chat.bloodmagic.altar.comp.bloodrune=a blood rune
 chat.bloodmagic.altar.comp.crystal=an unimplemented item
 chat.bloodmagic.altar.comp.notair=a solid block
+
+chat.bloodmagic.sacrificialDagger.soulFray=Your soul is frayed. It needs to recover before you can offer more blood.
 
 chat.bloodmagic.altar.nextTier=The next tier of blood altar is missing %s at %s.
 

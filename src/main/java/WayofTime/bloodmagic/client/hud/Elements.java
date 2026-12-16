@@ -5,6 +5,7 @@ import WayofTime.bloodmagic.client.Sprite;
 import WayofTime.bloodmagic.client.hud.element.ElementDemonAura;
 import WayofTime.bloodmagic.client.hud.element.ElementDivinedInformation;
 import WayofTime.bloodmagic.client.hud.element.ElementHolding;
+import WayofTime.bloodmagic.client.hud.element.ElementSacrificeLine;
 import WayofTime.bloodmagic.tile.TileAltar;
 import WayofTime.bloodmagic.tile.TileIncenseAltar;
 import WayofTime.bloodmagic.tile.TileInversionPillar;
@@ -129,6 +130,12 @@ public class Elements {
                 new ResourceLocation(BloodMagic.MODID, "holding"),
                 new ElementHolding(),
                 new Vector2f(0.72F, 1.0F)
+        );
+
+        ElementRegistry.registerHandler(
+                ElementSacrificeLine.KEY,
+                new ElementSacrificeLine(),
+                ElementSacrificeLine.DEFAULT_POSITION
         );
 
         ElementRegistry.readConfig();

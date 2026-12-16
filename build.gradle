@@ -29,13 +29,13 @@ version = "${mc_version}-${mod_version}-${build_number}"
 
 repositories {
     maven { url "http://dvs1.progwml6.com/files/maven" }
-    maven { url "http://tehnut.info/maven" }
+    maven { url "https://api.modrinth.com/maven" }
 }
 
 dependencies {
     deobfCompile "mezz.jei:jei_${mc_version}:${jei_version}"
-    deobfCompile "mcp.mobius.waila:Hwyla:${waila_version}"
-    deobfCompile "info.amerifrance.guideapi:Guide-API:${guideapi_version}"
+    deobfCompile "maven.modrinth:hwyla:${waila_version}"
+    deobfCompile "maven.modrinth:guide-api-legacy:${guideapi_version}"
 }
 
 minecraft {

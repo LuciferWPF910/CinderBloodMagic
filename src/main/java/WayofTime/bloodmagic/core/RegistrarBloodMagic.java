@@ -89,7 +89,7 @@ public class RegistrarBloodMagic {
                 new PotionBloodMagic("Whirlwind", false, 0xFFFFFF, 0, 0).setRegistryName("whirlwind"),
                 new PotionBloodMagic("Planar Binding", false, 0, 2, 0).setRegistryName("planar_binding"),
                 new PotionBloodMagic("Soul Snare", false, 0xFFFFFF, 3, 0).setRegistryName("soul_snare"),
-                new PotionBloodMagic("Soul Fray", true, 0xFFFFFF, 4, 0).setRegistryName("soul_fray"),
+                new PotionBloodMagic("Soul Fray", true, 0xFFFFFF, 4, 0).setIncurable().setRegistryName("soul_fray"),
                 new PotionBloodMagic("Fire Fuse", true, 0xFF3333, 5, 0).setRegistryName("fire_fuse"),
                 new PotionBloodMagic("Constriction", true, 0x000000, 6, 0).setRegistryName("constrict"),
                 new PotionBloodMagic("Plant Leech", true, 0x000000, 7, 0).setRegistryName("plant_leech"),

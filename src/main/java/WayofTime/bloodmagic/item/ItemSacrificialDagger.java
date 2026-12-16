@@ -2,9 +2,11 @@ package WayofTime.bloodmagic.item;
 
 import WayofTime.bloodmagic.ConfigHandler;
 import WayofTime.bloodmagic.client.IMeshProvider;
+import WayofTime.bloodmagic.client.SacrificeLineClient;
 import WayofTime.bloodmagic.core.RegistrarBloodMagicItems;
 import WayofTime.bloodmagic.event.SacrificeKnifeUsedEvent;
 import WayofTime.bloodmagic.item.types.ISubItem;
+import WayofTime.bloodmagic.sacrifice.SacrificeLineHandler;
 import WayofTime.bloodmagic.tile.TileAltar;
 import WayofTime.bloodmagic.util.Constants;
 import WayofTime.bloodmagic.util.DamageSourceBloodMagic;
@@ -21,6 +23,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.*;
 import net.minecraft.util.math.RayTraceResult;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.relauncher.Side;
@@ -48,11 +51,13 @@ public class ItemSacrificialDagger extends ItemEnum<ItemSacrificialDagger.Dagger
 
         if (stack.getItemDamage() == 1)
             list.add(TextHelper.localizeEffect("tooltip.bloodmagic.sacrificialDagger.creative"));
+        else if (ConfigHandler.sacrifice.timedCut)
+            list.addAll(Arrays.asList(TextHelper.cutLongString(TextHelper.localizeEffect("tooltip.bloodmagic.sacrificialDagger.timed"))));
     }
 
     @Override
     public void onPlayerStoppedUsing(ItemStack stack, World worldIn, EntityLivingBase entityLiving, int timeLeft) {
-        if (entityLiving instanceof EntityPlayer && !entityLiving.getEntityWorld().isRemote)
+        if (entityLiving instanceof EntityPlayer && !entityLiving.getEntityWorld().isRemote && !SacrificeLineHandler.endHold((EntityPlayer) entityLiving))
             if (PlayerSacrificeHelper.sacrificePlayerHealth((EntityPlayer) entityLiving))
                 IncenseHelper.setHasMaxIncense(stack, (EntityPlayer) entityLiving, false);
     }
@@ -73,7 +78,24 @@ public class ItemSacrificialDagger extends ItemEnum<ItemSacrificialDagger.Dagger
         if (PlayerHelper.isFakePlayer(player))
             return super.onItemRightClick(world, player, hand);
 
+        if (this.isBlockedBySoulFray(stack, player)) {
+            if (world.isRemote)
+                player.sendStatusMessage(new TextComponentTranslation("chat.bloodmagic.sacrificialDagger.soulFray"), true);
+            return new ActionResult<>(EnumActionResult.FAIL, stack);
+        }
+
         if (this.canUseForSacrifice(stack)) {
+            if (!world.isRemote)
+                SacrificeLineHandler.endHold(player);
+            player.setActiveHand(hand);
+            return new ActionResult<>(EnumActionResult.SUCCESS, stack);
+        }
+
+        if (this.isTimed(stack, player)) {
+            if (world.isRemote)
+                SacrificeLineClient.onUse();
+            else
+                SacrificeLineHandler.beginHold(player);
             player.setActiveHand(hand);
             return new ActionResult<>(EnumActionResult.SUCCESS, stack);
         }
@@ -120,10 +142,6 @@ public class ItemSacrificialDagger extends ItemEnum<ItemSacrificialDagger.Dagger
         for (int l = 0; l < 8; ++l)
             world.spawnParticle(EnumParticleTypes.REDSTONE, posX + Math.random() - Math.random(), posY + Math.random() - Math.random(), posZ + Math.random() - Math.random(), 0, 0, 0);
 
-        if (!world.isRemote && PlayerHelper.isFakePlayer(player) || player.isPotionActive(PlayerSacrificeHelper.soulFrayId))
-            return super.onItemRightClick(world, player, hand);
-
-
         PlayerSacrificeHelper.findAndFillAltar(world, player, lpAdded, false);
 
         return super.onItemRightClick(world, player, hand);
@@ -150,6 +168,16 @@ public class ItemSacrificialDagger extends ItemEnum<ItemSacrificialDagger.Dagger
     public boolean canUseForSacrifice(ItemStack stack) {
         stack = NBTHelper.checkNBT(stack);
         return stack.getTagCompound().getBoolean(Constants.NBT.SACRIFICE);
+    }
+
+    /** True if this dagger uses the timed cut: the normal one, outside creative mode and without incense ready. */
+    public boolean isTimed(ItemStack stack, EntityPlayer player) {
+        return ConfigHandler.sacrifice.timedCut && stack.getItemDamage() == 0 && !player.capabilities.isCreativeMode && !canUseForSacrifice(stack);
+    }
+
+    /** True while Soul Fray keeps this dagger from cutting. The creative dagger and creative mode are not held back. */
+    public boolean isBlockedBySoulFray(ItemStack stack, EntityPlayer player) {
+        return stack.getItemDamage() == 0 && !player.capabilities.isCreativeMode && PlayerSacrificeHelper.hasSoulFray(player);
     }
 
     public void setUseForSacrifice(ItemStack stack, boolean sacrifice) {

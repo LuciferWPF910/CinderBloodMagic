@@ -7,6 +7,7 @@ import WayofTime.bloodmagic.livingArmour.LivingArmourUpgrade;
 import WayofTime.bloodmagic.ritual.*;
 import WayofTime.bloodmagic.soul.EnumDemonWillType;
 import WayofTime.bloodmagic.util.helper.PlayerSacrificeHelper;
+import WayofTime.bloodmagic.util.helper.TpsHelper;
 import WayofTime.bloodmagic.core.RegistrarBloodMagic;
 import WayofTime.bloodmagic.demonAura.WorldDemonWillHandler;
 import WayofTime.bloodmagic.item.armour.ItemLivingArmour;
@@ -59,7 +60,7 @@ public class RitualFeatheredKnife extends Ritual {
             return;
         }
 
-        if (!isTpsAcceptable()) {
+        if (!TpsHelper.isTpsAcceptable()) {
             return;
         }
 
@@ -220,27 +221,5 @@ public class RitualFeatheredKnife extends Ritual {
         }
 
         return defaultRefreshTime;
-    }
-
-    // [ LUCI CODE ]
-    // ADDED TPS CHECK FOR SERVERS AS THIS WILL HELP DURING SPIKES AND THE OVERHEAD IS TINY.
-    private static boolean isTpsAcceptable() {
-        MinecraftServer server = FMLCommonHandler.instance().getMinecraftServerInstance();
-        if (server == null) {
-            return true;
-        }
-        long totalTime = 0L;
-        for (long time : server.tickTimeArray) {
-            totalTime += time;
-        }
-        if (totalTime <= 0L) {
-            return true;
-        }
-        double avgMs = totalTime / 100.0 / 1000000.0;
-        double tps = 1000.0 / avgMs;
-        if (tps > 20.0) {
-            tps = 20.0;
-        }
-        return tps >= 16.0;
     }
 }
