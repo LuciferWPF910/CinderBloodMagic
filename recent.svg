@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="208" viewBox="0 0 840 208" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif">
+<title>Latest updates and areas changed</title>
+<rect x="0.5" y="0.5" width="839.0" height="207.0" rx="12" fill="#120e1a" stroke="#3b2c52"/>
+<text x="24.0" y="34.0" font-size="17" fill="#ece6f7" font-weight="700" text-anchor="start">Latest updates</text>
+<text x="500.0" y="34.0" font-size="17" fill="#ece6f7" font-weight="700" text-anchor="start">Lines changed by area</text>
+<text x="24.0" y="64.0" font-size="13" fill="#a99bc2" text-anchor="start">17 Dec 2026</text>
+<text x="116.0" y="64.0" font-size="13" fill="#ece6f7" text-anchor="start">Add automated fork stats cards</text>
+<text x="24.0" y="88.0" font-size="13" fill="#a99bc2" text-anchor="start">17 Dec 2026</text>
+<text x="116.0" y="88.0" font-size="13" fill="#ece6f7" text-anchor="start">Document Cinder Blood Magic fork</text>
+<text x="24.0" y="112.0" font-size="13" fill="#a99bc2" text-anchor="start">16 Dec 2026</text>
+<text x="116.0" y="112.0" font-size="13" fill="#ece6f7" text-anchor="start">Add timed cuts for the Sacrificial Dagger</text>
+<text x="24.0" y="136.0" font-size="13" fill="#a99bc2" text-anchor="start">30 Jan 2026</text>
+<text x="116.0" y="136.0" font-size="13" fill="#ece6f7" text-anchor="start">Implement TPS check and adjust refresh time</text>
+<text x="24.0" y="160.0" font-size="13" fill="#a99bc2" text-anchor="start">30 Jan 2026</text>
+<text x="116.0" y="160.0" font-size="13" fill="#ece6f7" text-anchor="start">Implement TPS check in RitualWellOfSuffering</text>
+<text x="24.0" y="184.0" font-size="13" fill="#a99bc2" text-anchor="start">30 Jan 2026</text>
+<text x="116.0" y="184.0" font-size="13" fill="#ece6f7" text-anchor="start">Implement TPS check in RitualRegeneration</text>
+<text x="500.0" y="64.0" font-size="13" fill="#ece6f7" text-anchor="start">Sacrifice</text>
+<rect x="638.0" y="54.0" width="116.0" height="11.0" rx="3" fill="#e5484d"/>
+<text x="816.0" y="64.0" font-size="13" fill="#a99bc2" text-anchor="end">1,146</text>
+<text x="500.0" y="88.0" font-size="13" fill="#ece6f7" text-anchor="start">Core</text>
+<rect x="638.0" y="78.0" width="9.0" height="11.0" rx="3" fill="#e5484d"/>
+<text x="816.0" y="88.0" font-size="13" fill="#a99bc2" text-anchor="end">89</text>
+<text x="500.0" y="112.0" font-size="13" fill="#ece6f7" text-anchor="start">Rituals</text>
+<rect x="638.0" y="102.0" width="3.0" height="11.0" rx="3" fill="#e5484d"/>
+<text x="816.0" y="112.0" font-size="13" fill="#a99bc2" text-anchor="end">28</text>
+<text x="500.0" y="136.0" font-size="13" fill="#ece6f7" text-anchor="start">Effects</text>
+<rect x="638.0" y="126.0" width="3.0" height="11.0" rx="3" fill="#e5484d"/>
+<text x="816.0" y="136.0" font-size="13" fill="#a99bc2" text-anchor="end">17</text>
+<text x="500.0" y="160.0" font-size="13" fill="#ece6f7" text-anchor="start">Build</text>
+<rect x="638.0" y="150.0" width="3.0" height="11.0" rx="3" fill="#e5484d"/>
+<text x="816.0" y="160.0" font-size="13" fill="#a99bc2" text-anchor="end">12</text>
+<text x="500.0" y="184.0" font-size="13" fill="#ece6f7" text-anchor="start">Interface</text>
+<rect x="638.0" y="174.0" width="3.0" height="11.0" rx="3" fill="#e5484d"/>
+<text x="816.0" y="184.0" font-size="13" fill="#a99bc2" text-anchor="end">7</text>
+</svg>
