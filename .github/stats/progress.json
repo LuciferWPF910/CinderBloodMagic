@@ -1,0 +1,10 @@
+{
+  "items": [
+    { "name": "TPS checks on costly rituals",      "state": "done" },
+    { "name": "Dead build dependencies replaced",   "state": "done" },
+    { "name": "Timed Sacrificial Dagger cut",      "state": "testing" },
+    { "name": "Soul Fray blocks the dagger",       "state": "testing" },
+    { "name": "Balance changes for CinderRPG",     "state": "planned" },
+    { "name": "Core changes",                      "state": "planned" }
+  ]
+}

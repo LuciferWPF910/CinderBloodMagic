@@ -1,0 +1,43 @@
+name: Fork stats
+
+# Redraws the README cards after every push, and weekly so the calendar moves on.
+# The cards go to the "readme-stats" branch; nothing is committed to the code branch.
+
+on:
+  push:
+    branches: ["1.12"]
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fork-stats
+  cancel-in-progress: true
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: "1.12"
+          fetch-depth: 0
+
+      - name: Draw the cards
+        run: python3 .github/stats/build_stats.py "$RUNNER_TEMP/cards"
+
+      - name: Publish to readme-stats
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/cards"
+          git init -q -b readme-stats
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -q -m "Update README cards"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" readme-stats
