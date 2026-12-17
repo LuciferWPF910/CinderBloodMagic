@@ -7,8 +7,8 @@
   "mcversion": "${mcversion}",
   "url": "http://www.minecraftforum.net/topic/1899223-bloodmagic",
   "updateUrl": "",
-  "authorList": [ "WayofTime", "TehNut" ],
-  "credits": "",
+  "authorList": [ "WayofTime", "TehNut", "BigCatLuci (Aka Lucifer_WPF)" ],
+  "credits": "Original mod by WayofTime and TehNut. Fork changes and added code by BigCatLuci (Aka Lucifer_WPF).",
   "logoFile": "",
   "screenshots": [],
   "dependencies": []
